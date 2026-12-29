@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuroko v2: manga panels from noise</title>
+<style>
+  :root { --ink:#111; --paper:#fbfaf7; --mute:#6b6b6b; --line:#d9d6cf; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 48px; }
+  h1 { font-size:28px; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--mute); margin:0 0 24px; }
+  .controls { display:flex; flex-wrap:wrap; gap:16px 24px; align-items:end;
+              padding:16px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--mute); }
+  select, input[type=number] { font:inherit; padding:6px 8px; border:1px solid var(--line);
+                               border-radius:6px; background:#fff; color:var(--ink); width:110px; }
+  button { font:inherit; font-weight:600; padding:10px 22px; border:0; border-radius:8px;
+           background:var(--ink); color:#fff; cursor:pointer; margin-left:auto; }
+  button:disabled { background:#999; cursor:default; }
+  #status { margin:16px 0 8px; min-height:24px; color:var(--mute); font-size:14px; }
+  #bar { height:4px; background:var(--line); border-radius:2px; overflow:hidden; }
+  #bar > div { height:100%; width:0; background:var(--ink); transition:width .15s; }
+  #out { display:grid; gap:8px; margin-top:16px; justify-items:center; }
+  #out canvas { width:100%; max-width:520px; image-rendering:auto; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  footer { margin-top:32px; font-size:13px; color:var(--mute); }
+  footer p { margin:6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kuroko v2</h1>
+  <p class="sub">A small diffusion model (27.7M weights) that draws 128&times;128 manga-style panels from random noise. It runs in your browser: nothing is sent to a server.</p>
+
+  <div class="controls">
+    <label>Pictures
+      <select id="count"><option>1</option><option selected>4</option><option>9</option></select>
+    </label>
+    <label>Steps
+      <select id="steps"><option>15</option><option selected>25</option><option>50</option></select>
+    </label>
+    <label>Seed
+      <input id="seed" type="number" min="0" step="1">
+    </label>
+    <button id="go" disabled>Loading model…</button>
+  </div>
+
+  <div id="status"></div>
+  <div id="bar"><div></div></div>
+  <div id="out"></div>
+
+  <footer>
+    <p>The picture you see while it runs is the model's current guess of the final image. It starts as a blur and gets sharper with each step.</p>
+    <p>Trained from scratch on Manga109 (academic use), 32,000 steps on 2&times;T4. About one in three pictures shows a clear character; the rest are partial scenes.</p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.min.js"></script>
+<script>
+const SIZE = 128, T = 1000, S = 0.008;
+const $ = id => document.getElementById(id);
+const status = m => $("status").textContent = m;
+const bar = f => $("bar").firstElementChild.style.width = (f * 100).toFixed(1) + "%";
+
+// cosine schedule, same as training
+const AB = (() => {
+  const f0 = Math.cos((S / (1 + S)) * Math.PI / 2) ** 2, a = new Float64Array(T);
+  for (let t = 0; t < T; t++) {
+    const f = Math.cos(((t / T + S) / (1 + S)) * Math.PI / 2) ** 2;
+    a[t] = Math.min(Math.max(f / f0, 1e-4), 0.9999);
+  }
+  return a;
+})();
+
+// seeded normal noise (mulberry32 + Box-Muller)
+function randn(n, seed) {
+  let s = seed >>> 0;
+  const u = () => { s = (s + 0x6D2B79F5) >>> 0; let r = Math.imul(s ^ (s >>> 15), 1 | s);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i += 2) {
+    const r = Math.sqrt(-2 * Math.log(u() + 1e-12)), th = 2 * Math.PI * u();
+    out[i] = r * Math.cos(th); if (i + 1 < n) out[i + 1] = r * Math.sin(th);
+  }
+  return out;
+}
+
+let session, backend, lastSeed = null;
+async function load() {
+  const opts = p => ({ executionProviders: [p], graphOptimizationLevel: "all" });
+  status("Downloading the model (111 MB, only the first time)…");
+  const buf = await fetchWithProgress("unet.onnx");
+  for (const p of (navigator.gpu ? ["webgpu", "wasm"] : ["wasm"])) {
+    try { session = await ort.InferenceSession.create(buf, opts(p)); backend = p; break; }
+    catch (e) { console.warn(p, "failed:", e); }
+  }
+  if (!session) throw new Error("This browser could not run the model.");
+  if (backend !== "webgpu") { $("count").value = "1"; $("steps").value = "15"; }
+  status(backend === "webgpu" ? "Ready. Running on your GPU (WebGPU)."
+                              : "Ready. Running on your CPU: slower, so it starts with 1 picture and 15 steps.");
+  bar(0);
+  $("go").disabled = false; $("go").textContent = "Generate";
+}
+
+async function fetchWithProgress(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error("Could not download the model.");
+  const total = +r.headers.get("content-length") || 110872410, reader = r.body.getReader();
+  let buf = new Uint8Array(total), got = 0;
+  for (;;) {
+    const { done, value } = await reader.read(); if (done) break;
+    if (got + value.length > buf.length) { const b = new Uint8Array(got + value.length); b.set(buf); buf = b; }
+    buf.set(value, got); got += value.length; bar(got / total);
+  }
+  return buf.subarray(0, got);
+}
+
+function draw(x0, n) {
+  const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), pad = 4;
+  let c = $("out").querySelector("canvas");
+  const W = cols * SIZE + (cols - 1) * pad, H = rows * SIZE + (rows - 1) * pad;
+  if (!c || c.width !== W || c.height !== H) { $("out").innerHTML = ""; c = document.createElement("canvas");
+    c.width = W; c.height = H; $("out").appendChild(c); }
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  const img = g.createImageData(SIZE, SIZE);
+  for (let k = 0; k < n; k++) {
+    for (let i = 0; i < SIZE * SIZE; i++) {
+      const v = Math.round((Math.max(-1, Math.min(1, x0[k * SIZE * SIZE + i])) + 1) * 127.5);
+      img.data[4 * i] = img.data[4 * i + 1] = img.data[4 * i + 2] = v; img.data[4 * i + 3] = 255;
+    }
+    g.putImageData(img, (k % cols) * (SIZE + pad), Math.floor(k / cols) * (SIZE + pad));
+  }
+}
+
+// DDIM, eta 0, v-prediction: same maths as train.py
+async function generate() {
+  const n = +$("count").value, steps = +$("steps").value;
+  const typed = $("seed").value;
+  const seed = (typed === "" || +typed === lastSeed) ? Math.floor(Math.random() * 1e6) : +typed;
+  $("seed").value = lastSeed = seed; $("go").disabled = true;
+  const P = SIZE * SIZE, x = randn(n * P, seed), x0 = new Float32Array(n * P);
+  const ts = Array.from({ length: steps }, (_, i) => Math.round((T - 1) * (1 - i / (steps - 1))));
+  const t0 = performance.now();
+  try {
+    for (let i = 0; i < steps; i++) {
+      const t = ts[i], a = AB[t], ap = i + 1 < steps ? AB[ts[i + 1]] : 1.0;
+      const out = await session.run({
+        x: new ort.Tensor("float32", x, [n, 1, SIZE, SIZE]),
+        t: new ort.Tensor("float32", new Float32Array(n).fill(t), [n]) });
+      const v = out.v.data, sa = Math.sqrt(a), sb = Math.sqrt(1 - a), sap = Math.sqrt(ap), sbp = Math.sqrt(1 - ap);
+      for (let j = 0; j < n * P; j++) {
+        const p = Math.max(-1, Math.min(1, sa * x[j] - sb * v[j]));
+        const eps = (x[j] - sa * p) / sb;
+        x0[j] = p; x[j] = sap * p + sbp * eps;
+      }
+      draw(x0, n); bar((i + 1) / steps);
+      status(`Step ${i + 1} of ${steps}…`);
+      await new Promise(r => setTimeout(r, 0));
+    }
+    status(`Done in ${((performance.now() - t0) / 1000).toFixed(1)} s on ${backend === "webgpu" ? "GPU" : "CPU"}. Seed ${seed}: type a seed before Generate to get the same pictures again.`);
+  } catch (e) { console.error(e); status("Something went wrong: " + e.message); }
+  $("go").disabled = false;
+}
+
+$("go").onclick = generate;
+load().catch(e => { console.error(e); status(e.message); $("go").textContent = "Unavailable"; });
+</script>
+</body>
+</html>

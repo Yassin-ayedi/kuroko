@@ -1,0 +1,19 @@
+{
+ "ch": 64,
+ "mult": [
+  1,
+  2,
+  4,
+  4
+ ],
+ "attn_res": [
+  32,
+  16
+ ],
+ "num_res": 2,
+ "size": 128,
+ "prediction": "v",
+ "schedule": "cosine",
+ "T": 1000,
+ "s": 0.008
+}

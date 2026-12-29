@@ -6,3 +6,17 @@ samples/
 __pycache__/
 .venv/
 .ipynb_checkpoints/
+
+# v2: training outputs, generated pictures and large files stay local
+v2/results/
+v2/data*/
+v2/figures/
+v2/**/*.onnx
+v2/**/*.npy
+v2/manga_page/books/
+v2/manga_page/book/
+v2/manga_page/sheet*.png
+v2/manga_page/candidates*.png
+v2/manga_page/the_new_kid*.png
+v2/manga_page/page.py
+v2/manga_page/page2.py

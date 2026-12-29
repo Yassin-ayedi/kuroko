@@ -21,7 +21,7 @@ A cover and 5 pages. **[Read the whole manga (PDF)](assets/the_new_kid/the_new_k
 Kuroko v2 drew 832 pictures, and the 35 clearest ones were picked by hand and put in order.
 The story, dialogue and lettering were added by hand. Each drawing comes from the model unchanged,
 apart from cropping, enlarging and a little sharpening. Kuroko v2 is a larger 27.7M-weight version,
-trained in one Kaggle session; its code and weights aren't in this repository yet.
+trained in one Kaggle session; its notebook, code and the manga tools are in [`v2/`](v2/).
 
 <details>
 <summary>All pages</summary>
@@ -105,6 +105,7 @@ empty bubbles. Many are still half scenes, and faces can have odd eyes or mouths
 | `Phase5_Training` | Training loop, AdamW, cosine LR, gradient clipping, checkpoints |
 | `Phase5_Training_Colab_128px` | The Google Colab version of Phase 5 used for the 128px run |
 | `Phase6_Sampling` | DDPM sampler, denoising trajectory, real vs generated |
+| `v2/kuroko_v2_kaggle.ipynb` | Kuroko v2: the Kaggle notebook (data prep and training in one session), see [`v2/`](v2/) |
 
 Outputs showing real Manga109 panels were removed, because the dataset may not be redistributed.
 
