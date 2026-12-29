@@ -7,22 +7,92 @@ A Denoising Diffusion Probabilistic Model written from scratch in PyTorch and tr
 
 - **Weights:** https://huggingface.co/yAissin/kuroko
 
-## Results
+## Example: *The New Kid*, a short manga drawn by Kuroko
 
-128×128 samples (epoch 2):
+<table>
+  <tr>
+    <td><img src="assets/the_new_kid/page_00.png" alt="The New Kid, cover" width="400"></td>
+    <td><img src="assets/the_new_kid/page_01.png" alt="The New Kid, page 1" width="400"></td>
+  </tr>
+</table>
 
-![128px samples](assets/samples_128.png)
+A cover and 5 pages. **[Read the whole manga (PDF)](assets/the_new_kid/the_new_kid.pdf)**
 
-64×64 samples (epoch 3):
+Kuroko v2 drew 832 pictures, and the 35 clearest ones were picked by hand and put in order.
+The story, dialogue and lettering were added by hand. Each drawing comes from the model unchanged,
+apart from cropping, enlarging and a little sharpening. Kuroko v2 is a larger 27.7M-weight version,
+trained in one Kaggle session; its code and weights aren't in this repository yet.
+
+<details>
+<summary>All pages</summary>
+
+![page 2](assets/the_new_kid/page_02.png)
+![page 3](assets/the_new_kid/page_03.png)
+![page 4](assets/the_new_kid/page_04.png)
+![page 5](assets/the_new_kid/page_05.png)
+
+</details>
+
+The model can't draw the same character twice, so "Kenji" and "Aiko" look different from panel to
+panel; the story and the lettering hold the pages together.
+
+## How it works
+
+![How Kuroko draws: diffusion](assets/v2/diffusion.png)
+
+Diffusion works in two directions with one network. **Training:** take a manga picture, add a random
+amount of noise, and teach the U-Net to predict how to remove it, at every noise level from almost clean
+to pure static. **Drawing:** start from pure noise and apply the U-Net 50 times; each step removes a
+little noise, until a new panel appears. The U-Net itself is shown below under Step 2.
+
+## Results: how it improved
+
+### Step 1: the notebook model (v1)
+
+A 9.4M-weight U-Net that predicts noise, built in the six notebooks.
+
+64×64 samples (epoch 3, laptop RTX 3050):
 
 ![64px samples](assets/samples_64.png)
+
+128×128 samples (epoch 2, Google Colab):
+
+![128px samples](assets/samples_128.png)
 
 From noise to a panel:
 
 ![denoising trajectory](assets/denoising_trajectory.png)
 
-The model picks up the manga look (ink blacks, line work, speech bubbles) but it does not yet draw
-coherent characters, and the "text" is not readable Japanese. It was trained for only a few epochs.
+v1 picks up the manga look (ink blacks, line work, speech bubbles), but it draws mostly texture and
+scribbles: no readable characters, and fake "text" in the bubbles. It was trained for only a few epochs.
+
+### Step 2: what changed for v2, and why
+
+| Problem in v1 | Change in v2 |
+|---|---|
+| Fake text in every bubble | Text inside speech bubbles whited out in the training data, so the model learns empty bubbles |
+| Few characters, many empty panels | Crops kept only when face or body boxes cover at least 25% of them (115,350 crops) |
+| Panels squashed into squares | Panel shape kept: resized by the short side, then 1–3 square crops |
+| Too small to draw faces | Wider U-Net: 4 levels, up to 256 channels, 27.7M weights |
+| No long-range structure | Self-attention at 32×32 and 16×16, not only at the bottleneck |
+| Slow to learn shapes | v-prediction with min-SNR-5 loss weighting |
+| Noisy final weights | EMA of the weights, mixed precision, 2 GPUs, 9.7 h in one Kaggle session |
+
+![Kuroko v2 architecture](assets/v2/architecture.png)
+
+### Step 3: v2 during training
+
+The same 16 random seeds at four moments of the Kaggle run. Faces and figures appear in the first
+2–3 hours; the later hours mostly sharpen lines and textures (held-out loss 0.182 → 0.163).
+
+![v2 training progress](assets/v2/training_progress.png)
+
+### Step 4: v2 final samples
+
+![v2 128px samples](assets/v2/samples_128.png)
+
+About a third of v2 samples show a clear face or figure, with screentone shading, speech lines and
+empty bubbles. Many are still half scenes, and faces can have odd eyes or mouths up close.
 
 ## Notebooks (run in order)
 
@@ -38,7 +108,7 @@ coherent characters, and the "text" is not readable Japanese. It was trained for
 
 Outputs showing real Manga109 panels were removed, because the dataset may not be redistributed.
 
-## Model
+## Model (v1, the notebooks)
 
 | | |
 |---|---|
@@ -107,7 +177,7 @@ To resume training, load `model_state`, `optim_state` and `sched_state` as shown
 
 - Only a minimum panel side filter is applied during training. `is_good_panel` in Phase 5 is defined but not used.
 - No FID or other quantitative evaluation yet.
-- Next ideas: train longer, use an EMA of the weights, add class conditioning.
+- v2 added longer training and EMA weights. Next ideas: tell the model which book each crop comes from (one style per picture), a bigger model, and a 256px upscaler.
 
 ## Data and citation
 
