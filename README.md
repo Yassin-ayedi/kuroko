@@ -1,9 +1,11 @@
-# DeNoir: Manga Panels from Noise
+# Kuroko: Manga Panels from Noise
 
 A Denoising Diffusion Probabilistic Model written from scratch in PyTorch and trained on
 [Manga109](http://www.manga109.org/en/), explained step by step in six Jupyter notebooks.
 
-- **Weights:** https://huggingface.co/yAissin/denoir
+*The name: kuroko (黒子) are the stagehands of Japanese theater who dress all in black. They work on stage in plain sight, and the audience pretends not to see them.*
+
+- **Weights:** https://huggingface.co/yAissin/kuroko
 
 ## Results
 
@@ -56,8 +58,8 @@ Losses at different resolutions are not directly comparable.
 ## Setup
 
 ```bash
-git clone https://github.com/Yassin-ayedi/denoir.git
-cd denoir
+git clone https://github.com/Yassin-ayedi/kuroko.git
+cd kuroko
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -79,7 +81,7 @@ The weights are downloaded from Hugging Face on first run. From Python:
 from huggingface_hub import hf_hub_download
 from model import load_model, sample
 
-model = load_model(hf_hub_download("yAissin/denoir", "model.safetensors"))
+model = load_model(hf_hub_download("yAissin/kuroko", "model.safetensors"))
 images = sample(model, n=4, image_size=128, steps=50, seed=42)   # [4, 1, 128, 128] in [0, 1]
 ```
 
@@ -96,7 +98,7 @@ images = sample(model, n=4, image_size=128, steps=50, seed=42)   # [4, 1, 128, 1
    and adjust its Google Drive paths to yours.
 4. To run `Phase6_Sampling` with the trained checkpoint:
    ```bash
-   hf download yAissin/denoir --include "checkpointsx128/*" --local-dir .
+   hf download yAissin/kuroko --include "checkpointsx128/*" --local-dir .
    ```
 
 To resume training, load `model_state`, `optim_state` and `sched_state` as shown in section 5.5.
