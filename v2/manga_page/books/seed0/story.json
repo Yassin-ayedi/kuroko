@@ -1,0 +1,158 @@
+{
+ "title": "The Wrong Star",
+ "tagline": "When love meets a joke, it’s a disaster—especially in school plays.",
+ "characters": [
+  "Kaito",
+  "Rina",
+  "Taro"
+ ],
+ "plot": [
+  "Rina: 'I want to join the festival play!'",
+  "Kaito: 'Only if you sing the opening song.', 'Rina: 'I can sing! I’ve practiced three times!', 'Taro: 'Then I’ll take your part—no problem!', 'Rina: 'Oh! That’s great, Taro!', 'Taro: 'I just love being the funny one in the play.', 'Kaito: (mildly) I just wanted to help… but Taro, you’re not even in the script.', 'Rina: (blushing) Oh… I thought Taro was the star.'] }, "
+ ],
+ "pages": [
+  [
+   {
+    "caption": "",
+    "speech": "I WANT TO JOIN THE FESTIVAL PLAY!",
+    "speaker": "RINA",
+    "sfx": "DOKI",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "ONLY IF YOU SING THE OPENING SONG.",
+    "speaker": "KAITO",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I CAN SING! I'VE PRACTICED THREE TIMES!",
+    "speaker": "RINA",
+    "sfx": "",
+    "who": "two"
+   },
+   {
+    "caption": "",
+    "speech": "THEN I'LL TAKE YOUR PART-NO PROBLEM!",
+    "speaker": "TARO",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "OH! THAT'S GREAT, TARO!",
+    "speaker": "RINA",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I JUST LOVE BEING THE FUNNY ONE IN THE PLAY.",
+    "speaker": "TARO",
+    "sfx": "",
+    "who": "two"
+   },
+   {
+    "caption": "",
+    "speech": "I JUST WANTED TO HELP... BUT TARO, YOU'RE NOT EVEN IN THE SCRIPT.",
+    "speaker": "KAITO",
+    "sfx": "",
+    "who": "one"
+   }
+  ],
+  [
+   {
+    "caption": "",
+    "speech": "OH... I THOUGHT TARO WAS THE STAR.",
+    "speaker": "RINA",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "THE FESTIVAL PLAY WAS A MUSICAL.",
+    "speech": "",
+    "speaker": "",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "THE SCRIPT HAD ONLY ONE STAR.",
+    "speech": "",
+    "speaker": "",
+    "sfx": "",
+    "who": "two"
+   },
+   {
+    "caption": "AND IT WAS KAITO.",
+    "speech": "",
+    "speaker": "",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "SO I JOINED... AS A BAND MEMBER.",
+    "speaker": "TARO",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "WHAT?! YOU'RE IN THE BAND?",
+    "speaker": "RINA",
+    "sfx": "",
+    "who": "two"
+   }
+  ],
+  [
+   {
+    "caption": "",
+    "speech": "YES! I PLAY THE BANJO!",
+    "speaker": "TARO",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I TOLD YOU-THE SCRIPT HAD ONLY ONE STAR.",
+    "speaker": "KAITO",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "OH NO... I MEANT TO SAY I WAS THE STAR!",
+    "speaker": "RINA",
+    "sfx": "",
+    "who": "two"
+   },
+   {
+    "caption": "",
+    "speech": "I WAS THE STAR! I WAS THE BANJO!",
+    "speaker": "TARO",
+    "sfx": "GASP",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I WAS THE STAR... I WAS THE BANJO... I WAS THE STAR!",
+    "speaker": "KAITO",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "SO I WAS THE STAR... AND THE BANJO?",
+    "speaker": "RINA",
+    "sfx": "",
+    "who": "two"
+   }
+  ]
+ ],
+ "writer": "qwen3:4b-instruct",
+ "genre": "school festival play",
+ "n_pages": 3,
+ "made_on": "2026-12-29"
+}

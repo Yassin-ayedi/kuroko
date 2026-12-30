@@ -422,6 +422,7 @@ def main():
         if not story or not story["pages"]:
             story = tidy(template_story(args.pages), args.pages)
         story["genre"], story["n_pages"] = genre, args.pages
+        story["made_on"] = time.strftime("%Y-%m-%d")
         json.dump(story, open(sp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
     if "pics" in story:          # lines were written for these exact pictures: keep them in place

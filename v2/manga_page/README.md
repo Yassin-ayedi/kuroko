@@ -9,6 +9,22 @@ were written by hand. Use it whenever you show what Kuroko can do.
 - **Rebuild it:** `python manga.py` writes the pages and PDF to `book/`. It uses the 35 pictures saved in `new_kid_pics.npz`, so no GPU is needed; story and picture choices are in `story.py`.
 - **Change it:** edit a line of dialogue or swap a picture in `story.py`, then run `python manga.py` again.
 
+## The library app
+
+A small app on this laptop to read every manga and make new ones with a button.
+
+- **Open it:** double-click `library/Open Kuroko library.bat`, or run `python library/server.py` and open
+  http://127.0.0.1:8770. It only listens on this computer.
+- **Read:** click a book. Use the arrow keys or click the right or left half of the page; Esc closes.
+- **Make a new manga:** press the red stamp, choose the pages, the kind of story and how many pictures,
+  and press the stamp again. You can close the slip and keep reading; the shelf updates when it's ready.
+- **One at a time:** it won't start while another manga is being drawn, even one started from the command line.
+- **Already on the shelf:** *The New Kid* (`book/`) and three automatic mangas (`books/seed0`, `seed1`, `seed2353`)
+  come with the repo: their pages, PDF, `story.json` and `used_pictures.png`. New mangas you make are kept
+  out of git (`books/` is in `.gitignore`), so nothing you draw is published unless you add it yourself.
+
+![The Kuroko library](../../assets/library/library_shelf.png)
+
 ## Automatic manga maker
 
 The automatic maker below gives rougher results than *The New Kid*: pictures and lines are chosen by

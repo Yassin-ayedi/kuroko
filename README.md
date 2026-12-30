@@ -36,6 +36,38 @@ trained in one Kaggle session; its notebook, code and the manga tools are in [`v
 The model can't draw the same character twice, so "Kenji" and "Aiko" look different from panel to
 panel; the story and the lettering hold the pages together.
 
+## The Kuroko library: read and make mangas with one button
+
+![The Kuroko library: a shelf of mangas drawn by Kuroko](assets/library/library_shelf.png)
+
+A small app that runs on your own computer. It shows every manga on a shelf, opens them in a page
+reader, and makes a new manga when you press the red 描 ("draw") stamp. The shelf already holds
+*The New Kid* and three mangas that were made automatically (*Club of Two*, *Brother's Crush*,
+*The Wrong Star*), so you can read them right after cloning.
+
+<table>
+  <tr>
+    <td><img src="assets/library/library_request.png" alt="The request slip: pages, kind of story, how it's written, pictures to draw" width="300"></td>
+    <td><img src="assets/library/library_progress.png" alt="Drawing a manga: the kanji comes out of noise as the steps finish" width="300"></td>
+    <td><img src="assets/library/library_reader.png" alt="The page reader" width="300"></td>
+  </tr>
+  <tr>
+    <td>Choose the pages and the kind of story</td>
+    <td>Follow the 4 steps while 描 comes out of the noise</td>
+    <td>Read it, or download the PDF</td>
+  </tr>
+</table>
+
+```
+cd v2/manga_page
+python library/server.py
+```
+
+Then open http://127.0.0.1:8770 (on Windows you can double-click `library/Open Kuroko library.bat` instead).
+Reading needs only Python. Making a new manga needs PyTorch and a GPU (about 15 minutes on an RTX 3050).
+For a written story it also needs [Ollama](https://ollama.com) with `qwen2.5vl:3b` and `qwen3:4b-instruct`;
+without Ollama, a built-in story is used. Details: [`v2/manga_page/README.md`](v2/manga_page/README.md).
+
 ## How it works
 
 ![How Kuroko draws: diffusion](assets/v2/diffusion.png)

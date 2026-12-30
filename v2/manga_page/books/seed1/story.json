@@ -1,0 +1,206 @@
+{
+ "title": "Brother’s Crush",
+ "tagline": "The note was never romantic.",
+ "characters": [
+  "KAITO",
+  "MIKU",
+  "TARO"
+ ],
+ "plot": [
+  "Morning. Kaito finds a note under his desk: 'I like you too!' written in cursive.",
+  "He thinks it’s from Miku—she always blinks when she likes something.",
+  "Miku sees the note and gasps, then blushes deeply and says, ‘That… that can’t be me!’",
+  "Kaito asks her if she wrote it. She shakes her head fast: 'No! I didn't!'",
+  "Taro walks in, holding a banana. He reads the note aloud: ‘I like you too!’ with dramatic flair.",
+  "Miku turns red and says: ‘Wait… Taro? You wrote that?’",
+  "Kaito finally realizes: ‘Oh no… you’re my brother.’ And then he whispers: ‘So I was just being a secret admirer to myself.’"
+ ],
+ "pages": [
+  [
+   {
+    "caption": "MORNING. CLASSROOM.",
+    "speech": "I BLINKED. IT WAS ME.",
+    "speaker": "MIKU",
+    "sfx": "",
+    "seen": "happy woman",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "THAT'S NOT POSSIBLE!",
+    "speaker": "KAITO",
+    "sfx": "GASP",
+    "seen": "angry boy with someone else",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I HAD A BANANA. IT WASN'T ME.",
+    "speaker": "TARO",
+    "sfx": "",
+    "seen": "angry boy",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "SO THAT WAS JUST... MYSELF?",
+    "speaker": "KAITO",
+    "sfx": "",
+    "seen": "smug boy",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I DIDN'T WRITE IT!",
+    "speaker": "MIKU",
+    "sfx": "",
+    "seen": "smug woman",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "WAIT... THAT WAS ME?",
+    "speaker": "TARO",
+    "sfx": "",
+    "seen": "angry boy",
+    "who": "one"
+   }
+  ],
+  [
+   {
+    "caption": "",
+    "speech": "I JUST FOUND A NOTE!",
+    "speaker": "KAITO",
+    "sfx": "DOKI",
+    "seen": "surprised boy",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "YES. IT WAS ME.",
+    "speaker": "TARO",
+    "sfx": "",
+    "seen": "smug boy",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I'M HAPPY!",
+    "speaker": "KAITO",
+    "sfx": "",
+    "seen": "happy boy",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "NO WAY. TARO?",
+    "speaker": "MIKU",
+    "sfx": "",
+    "seen": "angry girl",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I JUST WROTE IT.",
+    "speaker": "TARO",
+    "sfx": "",
+    "seen": "happy boy",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "SO HE WASN'T MY BROTHER?",
+    "speaker": "MIKU",
+    "sfx": "",
+    "seen": "smug girl",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I'M JUST A GIRL!",
+    "speaker": "MIKU",
+    "sfx": "",
+    "seen": "smug girl",
+    "who": "one"
+   }
+  ],
+  [
+   {
+    "caption": "",
+    "speech": "IT WAS ME. ALL ALONG.",
+    "speaker": "KAITO",
+    "sfx": "DOKI",
+    "seen": "surprised boy",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I LOVE A SMUG BOY.",
+    "speaker": "MIKU",
+    "sfx": "",
+    "seen": "happy girl",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "NO! THAT WAS ME!",
+    "speaker": "TARO",
+    "sfx": "",
+    "seen": "surprised boy",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "SO I WAS JUST... A SECRET SELF?",
+    "speaker": "MIKU",
+    "sfx": "",
+    "seen": "smug woman",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "MY CRUSH IS ME.",
+    "speaker": "MIKU",
+    "sfx": "",
+    "seen": "smug girl",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "SO I WAS JUST BEING A SECRET ADMIRER TO MYSELF.",
+    "speaker": "KAITO",
+    "sfx": "",
+    "seen": "smug boy",
+    "who": "one"
+   }
+  ]
+ ],
+ "writer": "qwen3:4b-instruct, from panel descriptions by qwen2.5vl:3b",
+ "pics": {
+  "cover": 77,
+  "panels": [
+   383,
+   229,
+   178,
+   551,
+   507,
+   413,
+   440,
+   337,
+   386,
+   757,
+   315,
+   142,
+   797,
+   163,
+   651,
+   130,
+   565,
+   385,
+   524
+  ]
+ },
+ "genre": "a secret admirer note",
+ "n_pages": 3,
+ "made_on": "2026-12-29"
+}

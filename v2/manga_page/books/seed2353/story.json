@@ -1,0 +1,147 @@
+{
+ "title": "CLUB OF TWO",
+ "tagline": "Two members. Zero plans.",
+ "characters": [
+  "KENJI",
+  "AIKO"
+ ],
+ "plot": [],
+ "pages": [
+  [
+   {
+    "caption": "MONDAY. THE CLUB ROOM.",
+    "speech": "",
+    "speaker": "",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "AIKO! YOU'RE LATE AGAIN!",
+    "speaker": "KENJI",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I HAD A VERY GOOD REASON.",
+    "speaker": "AIKO",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "...WHICH IS?",
+    "speaker": "KENJI",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I FORGOT WHY.",
+    "speaker": "AIKO",
+    "sfx": "SIGH",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "THIS CLUB IS DOOMED.",
+    "speaker": "KENJI",
+    "sfx": "",
+    "who": "two"
+   }
+  ],
+  [
+   {
+    "caption": "LATER THAT DAY.",
+    "speech": "",
+    "speaker": "",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I HAVE A SECRET PLAN.",
+    "speaker": "AIKO",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "IS IT A GOOD PLAN?",
+    "speaker": "KENJI",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "IT IS A SECRET.",
+    "speaker": "AIKO",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "SO NO.",
+    "speaker": "KENJI",
+    "sfx": "GULP",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "WE START TOMORROW!",
+    "speaker": "AIKO",
+    "sfx": "",
+    "who": "two"
+   }
+  ],
+  [
+   {
+    "caption": "THE NEXT MORNING.",
+    "speech": "",
+    "speaker": "",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "WHERE IS EVERYONE?",
+    "speaker": "KENJI",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "THE PLAN WORKED!",
+    "speaker": "AIKO",
+    "sfx": "DOKI",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "WHAT DID YOU DO?!",
+    "speaker": "KENJI",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "I TOLD THEM IT'S SUNDAY.",
+    "speaker": "AIKO",
+    "sfx": "",
+    "who": "one"
+   },
+   {
+    "caption": "",
+    "speech": "...IT IS SUNDAY.",
+    "speaker": "KENJI",
+    "sfx": "",
+    "who": "two"
+   }
+  ]
+ ],
+ "writer": "built-in template",
+ "genre": "the class election",
+ "n_pages": 3,
+ "made_on": "2026-12-30"
+}
